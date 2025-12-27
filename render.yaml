@@ -1,0 +1,47 @@
+# Render Configuration File
+# Place this in your PROJECT ROOT directory
+
+services:
+  # Web Service Configuration
+  - type: web
+    name: matchmaking-backend
+    env: node
+    region: oregon  # Options: oregon, frankfurt, singapore, ohio
+    plan: free  # Options: free, starter ($7/mo), standard ($25/mo)
+    
+    # Build Configuration
+    buildCommand: cd server && npm install
+    startCommand: cd server && node index.js
+    
+    # Health Check
+    healthCheckPath: /
+    
+    # Auto-deploy settings
+    autoDeploy: true
+    
+    # Environment Variables
+    # IMPORTANT: These will be placeholders - set actual values in Render Dashboard
+    envVars:
+      - key: NODE_ENV
+        value: production
+      
+      - key: PORT
+        value: 10000  # Render uses port 10000 by default
+      
+      # These should be set in Render Dashboard for security
+      # DO NOT put actual values here
+      - key: SUPABASE_URL
+        sync: false  # Must be set manually in dashboard
+      
+      - key: SUPABASE_KEY
+        sync: false  # Must be set manually in dashboard
+      
+      - key: NVIDIA_API_KEY
+        sync: false  # Must be set manually in dashboard
+
+# Optional: Database Configuration (if you want to use Render's PostgreSQL)
+# databases:
+#   - name: matchmaking-db
+#     databaseName: matchmaking
+#     user: matchmaking_user
+#     plan: free
